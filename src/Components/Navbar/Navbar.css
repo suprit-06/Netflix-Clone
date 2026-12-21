@@ -1,0 +1,199 @@
+/* =========================
+   NETFLIX NAVBAR
+========================= */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    box-sizing: border-box;
+    z-index: 1000;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.85),
+        transparent
+    );
+
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background 0.3s ease;
+}
+
+/* Netflix logo */
+
+nav > img {
+    width: 105px;
+    height: auto;
+    object-fit: contain;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* =========================
+   LEFT NAVIGATION
+========================= */
+
+nav > div:nth-child(2) {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* Navigation links */
+
+nav a {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #b3b3b3;
+}
+
+/* =========================
+   RIGHT NAVIGATION
+========================= */
+
+nav > div:nth-child(3) {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: auto;
+}
+
+nav > div:nth-child(3) > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Search and notification icons */
+
+nav > div:nth-child(3) > a > img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+nav > div:nth-child(3) > a > img:hover {
+    transform: scale(1.08);
+}
+
+/* Children link */
+
+nav > div:nth-child(3) > a:nth-child(2) {
+    text-transform: capitalize;
+}
+
+/* Profile image */
+
+nav > div:nth-child(3) > a:last-child > img:first-child {
+    width: 34px;
+    height: 34px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+/* Dropdown arrow */
+
+nav > div:nth-child(3) > a:last-child > img:last-child {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.3s ease;
+}
+
+nav > div:nth-child(3) > a:last-child:hover > img:last-child {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1200px) {
+
+    nav {
+        padding: 0 4%;
+        gap: 25px;
+    }
+
+    nav > div:nth-child(2) {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    nav > div:nth-child(3) {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    nav {
+        height: 65px;
+        gap: 20px;
+    }
+
+    nav > img {
+        width: 90px;
+    }
+
+    /* Hide less important links */
+
+    nav > div:nth-child(2) > a:nth-child(4),
+    nav > div:nth-child(2) > a:nth-child(6) {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    nav {
+        height: 60px;
+        padding: 0 4%;
+        gap: 15px;
+    }
+
+    nav > img {
+        width: 80px;
+    }
+
+    nav > div:nth-child(2) {
+        display: none;
+    }
+
+    nav > div:nth-child(3) {
+        gap: 15px;
+    }
+
+    nav > div:nth-child(3) > a:nth-child(2) {
+        display: none;
+    }
+
+    nav > div:nth-child(3) > a > img {
+        width: 20px;
+        height: 20px;
+    }
+
+    nav > div:nth-child(3) > a:last-child > img:first-child {
+        width: 28px;
+        height: 28px;
+    }
+}

@@ -1,0 +1,267 @@
+/* Global styles */
+
+body {
+    margin: 0;
+    background-color: #141414;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Hero background */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 100px;
+    padding-bottom: 25px;
+
+    background-color: #141414;
+
+    background-image:
+        linear-gradient(
+            to top,
+            #141414 0%,
+            transparent 40%
+        ),
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.7),
+            transparent 80%
+        ),
+        url("../../assets/hero_banner.jpg");
+
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Hero content */
+
+.hero .hero-caption {
+    width: 100%;
+    padding: 0 6%;
+    margin-bottom: 40px;
+}
+
+/* The Protector title image */
+
+.hero .caption-img {
+    display: block;
+    width: 420px;
+    max-width: 90%;
+    height: auto;
+    margin-bottom: 20px;
+    object-fit: contain;
+}
+
+/* Description */
+
+.hero .hero-caption > p {
+    max-width: 580px;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #ffffff;
+    margin: 0 0 25px;
+}
+
+/* Buttons container */
+
+.hero .hero-btns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Common button styles */
+
+.hero .hero-btns button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Button icon sizes */
+
+.hero .hero-btns button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Play button */
+
+.hero .play-btn {
+    background-color: white;
+    color: black;
+}
+
+.hero .play-btn:hover {
+    background-color: #d5d5d5;
+}
+
+/* More Info button */
+
+.hero .info-btn {
+    background-color: rgba(109, 109, 110, 0.75);
+    color: white;
+}
+
+.hero .info-btn:hover {
+    background-color: rgba(109, 109, 110, 0.5);
+}
+
+/* Popular on Netflix heading */
+
+.hero .title-card-heading {
+    font-size: 24px;
+    font-weight: 600;
+    padding: 0 6%;
+    margin: 0 0 5px;
+    color: white;
+}
+
+/* Horizontal movie cards */
+
+.hero .title-card {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 12px 6% 20px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+/* Hide scrollbar */
+
+.hero .title-card::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual card */
+
+.hero .title-card > a {
+    display: block;
+    position: relative;
+    flex: 0 0 240px;
+    width: 240px;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* Card images */
+
+.hero .title-card > a > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Hover animation */
+
+.hero .title-card > a:hover {
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero .caption-img {
+        width: 350px;
+    }
+
+    .hero .hero-caption > p {
+        max-width: 450px;
+        font-size: 15px;
+    }
+
+    .hero .title-card > a {
+        flex-basis: 210px;
+        width: 210px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 85vh;
+        background-position: 65% center;
+        padding-top: 90px;
+    }
+
+    .hero .hero-caption {
+        padding: 0 4%;
+        margin-bottom: 25px;
+    }
+
+    .hero .caption-img {
+        width: 280px;
+    }
+
+    .hero .hero-caption > p {
+        font-size: 14px;
+        max-width: 350px;
+    }
+
+    .hero .hero-btns button {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .hero .hero-btns button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .hero .title-card-heading {
+        padding: 0 4%;
+        font-size: 20px;
+    }
+
+    .hero .title-card {
+        padding: 10px 4% 20px;
+    }
+
+    .hero .title-card > a {
+        flex-basis: 180px;
+        width: 180px;
+    }
+}
